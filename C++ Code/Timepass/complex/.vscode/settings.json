@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "ostream": "cpp",
+        "format": "cpp",
+        "xmemory": "cpp"
+    }
+}

@@ -1,0 +1,78 @@
+U = []
+A = []
+B = []
+
+def roll_no():
+    global n, A, B
+    n = int(input("Enter total no of students: "))
+    for i in range(n):
+        u = int(input("Enter roll no of student: "))
+        U.append(u)
+    print("Roll no of students:", U)
+    
+    a = int(input("Enter no of students who like cricket: "))
+    for i in range(a):
+        c = int(input("Enter roll no of students who like cricket: "))
+        A.append(c)
+    print("Roll no of student who like cricket are", A)
+    
+    b = int(input("Enter no of student who like badminton: "))
+    for i in range(b):
+        d = int(input("Enter roll no of student who like badminton: "))
+        B.append(d)
+    print("Roll no of students who like badminton:", B)
+
+# List of students who play both cricket and badminton
+def both_games():
+    global a, b
+    I = []
+    for i in range(len(A)):
+        for j in range(len(B)):
+            if A[i] == B[j]:
+                I.append(A[i])
+    print("List of students who play both cricket and badminton:", I)
+
+# List of student who like either cricket or badminton
+def either():
+    J = []
+    for i in range(len(A)):
+        flag = 0
+        for j in range(len(B)):
+            if A[i] == B[j]:
+                flag = 1
+                break
+        if flag == 0:
+            J.append(A[i])
+    for i in range(len(B)):
+        flag = 0
+        for j in range(len(A)):
+            if B[i] == A[j]:
+                flag = 1
+                break
+        if flag == 0:
+            J.append(B[i])
+
+    print("List of students who like either cricket or badminton:", J)
+
+def main():
+    while True:
+        print("\n*********** MENU ***********")
+        print("1. Input Roll No")
+        print("2. List of students who play both cricket and badminton")
+        print("3. List of students who like either cricket or badminton")
+        print("4. Exit")
+        choice = int(input("Enter your choice: "))
+        
+        if choice == 1:
+            roll_no()
+        elif choice == 2:
+            both_games()
+        elif choice == 3:
+            either()
+        elif choice == 4:
+            break
+        else:
+            print("Invalid choice! Please enter a valid option.")
+
+if _name_ == "_main_":
+    main()
